@@ -28,98 +28,98 @@ try {
 
   assert.deepEqual(await page.locator('a[href^="#"]').evaluateAll(links=>links.map(link=>link.getAttribute('href')).filter(href=>href!=='#'&&!document.getElementById(href.slice(1)))),[],'missing section anchors');
 
-  // The hero carries the one real capture; every remaining slot is an empty,
-  // labelled placeholder that keeps its final ratio.
-  const shots=page.locator('.shot');
-  assert.ok(await shots.count()>=10,'expected all screenshot slots to be present');
-  assert.deepEqual(await shots.evaluateAll(nodes=>nodes.filter(node=>!node.querySelector('.shot-label')&&!node.querySelector('img')).length),0,'every screenshot slot needs a placeholder label or a real image');
-  assert.ok(await page.locator('.shot-real img').count()>=1,'hero must show a real capture');
-
-  // Anchor scroll must clear both sticky navs
-  await page.locator('.sub-nav .pill[href="#compat"]').click();
-  await page.waitForTimeout(900);
-  const anchor=await page.evaluate(()=>{
-    const section=document.getElementById('compat');
-    return {
-      top:section.getBoundingClientRect().top,
-      navBottom:document.querySelector('.sub-nav').getBoundingClientRect().bottom
-    };
-  });
-  assert.ok(anchor.top>=anchor.navBottom-1,`#compat must not hide under the sticky nav (top ${anchor.top}, nav ${anchor.navBottom})`);
-  assert.equal(await page.locator('.compat-panel .compat-cols li').count(),6,'the compatibility panel lists five environments plus the guide link');
+  assert.equal(await page.locator('#apps + #more + #compat').count(),1);
+  assert.equal(await page.locator('#apps .shot-real > img').count(),9);
+  assert.equal(await page.locator('.compat-panel .compat-cols li').count(),6,'the compatibility panel lists six distribution entries');
   assert.ok(await page.locator('#guide-link').isVisible());
+  assert.match(await page.locator('.compat-panel-title').innerText(), /NextKDE 0\.2\.0/);
+  assert.equal(await page.locator('#desktop.themes').count(),1);
 
-  // The nav flips polarity over the light bands and back over the dark ones.
-  // The probe sits just under the sub-nav, so scroll until a light section
-  // clearly covers it rather than landing on a boundary.
-  const bandAt=async(selector,offset)=>{
-    await page.evaluate(([sel,y])=>{
-      const section=document.querySelector(sel);
-      scrollTo(0,section.getBoundingClientRect().top+scrollY+y);
-    },[selector,offset]);
-    await page.waitForTimeout(400);
-    return page.evaluate(()=>({
-      band:document.documentElement.dataset.band||null,
-      nav:getComputedStyle(document.querySelector('.global-nav')).backgroundColor
-    }));
-  };
-  const light=await bandAt('#apps',300);
-  assert.equal(light.band,'light','the apps band must declare itself light');
-  assert.match(light.nav,/^rgba\(245, 245, 247/,'the nav must become the light surface over a light band');
-  const dark=await bandAt('#design',300);
-  assert.equal(dark.band,null,'the design band must clear the light state');
-  assert.doesNotMatch(dark.nav,/^rgba\(245, 245, 247/,'the nav must return to dark over a dark band');
+  // The main navigation scrolls away with the page. Footer anchors still work.
+  assert.equal(await page.locator('body > nav').count(),0);
+  await page.locator('.nav-links a[href="#apps"]').click();
+  assert.ok(Math.abs((await page.locator('#apps').boundingBox()).y)<8);
+  const suite = page.locator('.themes + #apps .suite-track');
+  const appSources = await suite.locator('figure').evaluateAll(figures => figures.map(figure => [
+    figure.querySelector('img').getAttribute('src').split('/').pop().split('.')[0],
+    figure.querySelector('figcaption a').href
+  ]));
+  const github = 'https://github.com/NextKde/';
+  const shared = `${github}kos-apps/tree/main/apps/org.nextks.`;
+  assert.deepEqual(appSources, [
+    ['notes', `${github}NkNotes`], ['photos', `${github}NkPhotos`], ['music', `${github}NkMusic`],
+    ['calendar', `${shared}calendar`], ['todo', `${shared}calendar`], ['calculator', `${shared}calculator`],
+    ['weather', `${shared}weather`], ['mail', `${github}NkMail`], ['shot', `${github}NkShot`]
+  ], 'each screenshot links to its source');
+  const alternateGuide = page.locator('[data-i18n="fOtherGuide"]');
+  assert.match(await alternateGuide.getAttribute('href'), /GettingStarted\.zh-CN\.md$/);
+  const localizedLinks = page.locator('a[data-en-href]');
+  assert.ok(await localizedLinks.evaluateAll(links => links.every(a => a.getAttribute('href') === a.dataset.enHref)));
+  await page.locator('.suite-controls button').last().click();
+  assert.ok(await suite.evaluate(el=>el.scrollLeft>0));
+  await suite.press('Home');
+  assert.equal(await suite.evaluate(el=>el.scrollLeft),0);
+  await page.locator('.footer a[href="#compat"]').click();
+  assert.ok(Math.abs((await page.locator('#compat').boundingBox()).y)<8);
 
-  // Carousel: six tabs, click + keyboard
-  const tabs=page.locator('.tab');
-  assert.equal(await tabs.count(),6);
-  assert.equal(await page.locator('.slide').count(),6);
-  await page.locator('#tab-launcher').click();
-  assert.equal(await page.locator('#stage-track').evaluate(el=>el.style.transform),'translateX(-200%)');
-  assert.equal(await page.locator('#tab-launcher').getAttribute('aria-selected'),'true');
-  assert.equal(await page.locator('#stage').getAttribute('aria-labelledby'),'tab-launcher');
-  await page.locator('#tab-launcher').focus();
+  // With reduced motion, the posters should work before loading any video.
+  await page.evaluate(()=>scrollTo(0,0));
+  const reel=page.locator('.reel');
+  const dots=page.locator('.dot');
+  const clips=reel.locator('video');
+  const toggle=page.locator('.reel-toggle');
+  assert.equal(await dots.count(),8);
+  assert.deepEqual(await clips.evaluateAll(nodes=>nodes.map(v=>v.dataset.src.split('/').pop().split('?')[0])),[
+    'Widgets.mp4','Wallpaper-Preview.mp4','Fullscreen.mp4','Stage-Manager.mp4',
+    'Dock.mp4','Control-Center.mp4','Launcher.mp4','Spatial-Wallpaper.mp4'
+  ]);
+  assert.equal(await clips.evaluateAll(nodes=>nodes.every(v=>v.paused&&!v.currentSrc&&v.muted)),true);
+  await clips.evaluateAll(nodes=>Promise.all(nodes.map(v=>{
+    const poster=new Image();
+    poster.src=v.poster;
+    return poster.decode();
+  })));
+  await dots.nth(2).click();
+  assert.equal(await dots.nth(2).getAttribute('aria-current'),'true');
+  const selected=await reel.locator('.clip').nth(2).boundingBox();
+  const track=await reel.boundingBox();
+  assert.ok(Math.abs(selected.x+selected.width/2-track.x-track.width/2)<1,'selected slide is centred');
   await page.keyboard.press('ArrowRight');
-  assert.equal(await page.locator('#tab-control').getAttribute('aria-selected'),'true');
+  assert.equal(await dots.nth(3).getAttribute('aria-current'),'true');
   await page.keyboard.press('Home');
-  assert.equal(await page.locator('#tab-glass').getAttribute('aria-selected'),'true');
-  assert.equal(await page.locator('.dot[aria-current="true"]').count(),1);
-
-  // Pause control toggles its pressed state
-  const toggle=page.locator('#stage-toggle');
-  const pressed=await toggle.getAttribute('aria-pressed');
+  assert.equal(await dots.first().getAttribute('aria-current'),'true');
+  assert.equal(await page.locator('.dot[aria-current]').count(),1);
+  assert.equal(await toggle.getAttribute('aria-label'),'Play videos');
   await toggle.click();
-  assert.notEqual(await toggle.getAttribute('aria-pressed'),pressed);
+  await page.waitForFunction(()=>document.querySelector('.reel video').currentTime>0);
+  assert.equal(await toggle.getAttribute('aria-label'),'Pause videos');
+  await toggle.click();
+  assert.equal(await clips.first().evaluate(video=>video.paused),true);
 
   // The primary UI language decides the page language, exactly as the
   // desktop does: en-US here, so English is the start-up copy.
   assert.equal(await page.locator('html').getAttribute('lang'),'en','an English system starts in English');
-  assert.match(await page.locator('h1').innerText(),/Liquid Glass/);
-  assert.equal(await page.locator('#tab-glass').innerText(),'Liquid Glass');
-  assert.match(await page.locator('.slide h3').first().innerText(),/Running in the compositor/);
+  assert.match(await page.locator('h1').innerText(),/Explore what’s new for NextKDE/);
+  assert.match(await page.locator('.clip figcaption').first().innerText(),/Add a music widget/);
   assert.equal(await page.locator('html').getAttribute('data-lang-pending'),null,'the language gate must clear');
 
-  // Glass lab: presets write both sliders, a manual drag clears the preset
-  const sample=page.locator('#glass-sample');
-  const read=()=>sample.evaluate(el=>({
-    background:getComputedStyle(el).backgroundColor,
-    filter:getComputedStyle(el).backdropFilter
-  }));
-  assert.equal(await page.locator('#glass-sample span').innerText(),'Liquid');
-  await page.locator('.preset[data-preset="frosted"]').click();
-  assert.equal(await page.locator('#blur').inputValue(),'100');
-  assert.equal(await page.locator('#liquid').inputValue(),'28');
-  assert.equal(await page.locator('.preset[data-preset="frosted"]').getAttribute('aria-pressed'),'true');
-  assert.equal(await page.locator('#glass-sample span').innerText(),'Frosted');
-  const frosted=await read();
-  assert.match(frosted.filter,/blur\(40px\)/,'frosted preset must raise blur');
-  await page.locator('.preset[data-preset="liquid"]').click();
-  const liquid=await read();
-  assert.notEqual(liquid.filter,frosted.filter,'switching preset must change backdrop-filter');
-  assert.equal(await page.locator('#glass-sample span').innerText(),'Liquid');
-  await page.locator('#blur').fill('0');
-  assert.deepEqual(await page.locator('.preset[aria-pressed="true"]').count(),0,'a manual drag leaves no preset selected');
-  assert.match(await sample.evaluate(el=>getComputedStyle(el).backdropFilter),/blur\(0px\)/);
+  // Compare real desktops and settings at the same divider position.
+  const divider=page.locator('.theme-stage');
+  const settings=page.locator('.theme-modes [data-view="settings"]');
+  await divider.scrollIntoViewIfNeeded();
+  assert.equal(await divider.getAttribute('aria-valuenow'),'50');
+  assert.equal(await divider.locator('img').count(),4);
+  await divider.press('Shift+ArrowLeft');
+  assert.equal(await divider.getAttribute('aria-valuenow'),'40');
+  await settings.click();
+  assert.equal(await settings.getAttribute('aria-pressed'),'true');
+  assert.equal(await divider.getAttribute('aria-valuenow'),'40');
+  assert.equal(await divider.locator('.theme-settings').first().evaluate(el=>getComputedStyle(el).opacity),'1');
+  await page.locator('.themes [data-split="100"]').click();
+  assert.equal(await divider.getAttribute('aria-valuenow'),'100');
+  await divider.press('Escape');
+  assert.equal(await divider.getAttribute('aria-valuenow'),'50');
+  await page.locator('.theme-modes [data-view="desktop"]').click();
 
   // Copy button writes the command
   await page.locator('#copy-install').click();
@@ -128,13 +128,12 @@ try {
   // Switching to Chinese rewrites the page and its links
   await page.locator('#language').click();
   assert.equal(await page.locator('html').getAttribute('lang'),'zh-CN');
-  assert.match(await page.locator('h1').innerText(),/液态玻璃/);
-  assert.equal(await page.locator('#tab-glass').innerText(),'液态玻璃');
-  assert.match(await page.locator('.slide h3').first().innerText(),/跑在合成器里/);
-  assert.equal(await page.locator('#glass-sample span').innerText(),'液态玻璃');
-  assert.equal(await page.locator('.preset[data-preset="soft"]').innerText(),'柔光玻璃');
+  assert.match(await page.locator('h1').innerText(),/探索 NextKDE 新功能/);
+  assert.match(await page.locator('.clip figcaption').first().innerText(),/添加音乐组件/);
   assert.ok((await page.locator('#install-link').getAttribute('href')).endsWith('GettingStarted.zh-CN.md'));
   assert.ok((await page.locator('#guide-link').getAttribute('href')).endsWith('GettingStarted.zh-CN.md'));
+  assert.match(await alternateGuide.getAttribute('href'), /GettingStarted\.md$/);
+  assert.ok(await localizedLinks.evaluateAll(links => links.every(a => a.getAttribute('href') !== a.dataset.enHref)));
 
   // The choice is remembered across a reload
   await page.reload({waitUntil:'networkidle'});
@@ -146,15 +145,31 @@ try {
   await page.evaluate(()=>scrollTo(0,0));
   await page.screenshot({path:`${output}/desktop.png`,fullPage:true});
 
-  await page.setViewportSize({width:390,height:844});
+  // White slides give the recording one full dimension and the caption the rest.
+  for (const [width,height,axis] of [[1920,1080,'width'],[1366,768,'height'],[390,844,'width']]) {
+    await page.setViewportSize({width,height});
+    for (const name of ['widgets','fullscreen','stage']) {
+      const card=reel.locator(`.clip-${name}`);
+      const box=await card.boundingBox();
+      const media=await card.locator(name==='fullscreen'?'.ipad-frame':'video').boundingBox();
+      const caption=await card.locator('figcaption').boundingBox();
+      assert.ok(box.width<=1260.1,'large screen slide width');
+      assert.ok(Math.abs(box[axis]-media[axis])<=(name==='fullscreen'?33:1),`${name} fills ${axis}`);
+      assert.ok(media.x+media.width<=caption.x+1||media.y+media.height<=caption.y+1,`${name} caption clears video`);
+    }
+  }
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'mobile horizontal overflow');
-  assert.equal(await page.evaluate(()=>getComputedStyle(document.querySelector('.stage')).borderRadius),'20px');
-  assert.equal(await page.locator('.float-card').first().isVisible(),false,'hero cards must not crowd a phone');
+  assert.equal(await reel.locator('.clip').first().evaluate(el=>getComputedStyle(el).borderRadius),'28px');
+  assert.ok((await reel.locator('.clip').nth(1).boundingBox()).x<390,'peek of next clip');
+  await page.locator('.nav-menu').click();
+  assert.ok(await page.locator('.nav-links').isVisible());
+  await page.keyboard.press('Escape');
+  assert.ok(!await page.locator('.nav-links').isVisible());
   await page.evaluate(()=>scrollTo(0,0));
   await page.screenshot({path:`${output}/mobile.png`,fullPage:true});
 
   assert.deepEqual(errors,[],'browser errors');
-  console.log('PASS: assets, anchors, screenshot placeholders, anchor offsets, six-slide carousel (tab, keyboard, dots, pause), glass presets and sliders, install copy, OS-language default with a remembered switch, and desktop/mobile layout');
+  console.log('PASS: assets, anchors, app screenshots, anchor offsets, video reel (posters, keyboard, dots, playback), install copy, OS-language default with a remembered switch, and desktop/mobile layout');
 } catch(error) {
   await writeFile(`${output}/failure.txt`,`${error.stack}\n${errors.join('\n')}`);
   throw error;

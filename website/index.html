@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000">
-  <meta name="description" content="NextKDE: a liquid-glass desktop for KDE Plasma 6. A magnifying Dock, a Launchpad launcher, Control Center, Mission Control, desktop widgets and four standalone apps.">
+  <meta name="description" content="NextKDE: a liquid-glass desktop for KDE Plasma 6. A magnifying Dock, a Launchpad launcher, Control Center, Mission Control, desktop widgets and the NextKDE app suite.">
   <meta property="og:title" content="NextKDE · A liquid-glass desktop for KDE Plasma">
   <meta property="og:description" content="Built on Quickshell, KWin and Wayland. Refraction, real window previews, and a workspace you can make your own.">
   <meta property="og:image" content="https://nextkde.github.io/.github/assets/desktop.png">
   <title>NextKDE · A liquid-glass desktop for KDE Plasma</title>
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" as="image" href="assets/highlights/Widgets.webp?v=4b3bd76c" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css?v=18a7b94c">
   <script>
     /* Resolve the page language before first paint, with the same rule the
        desktop uses (shared/qml/i18n/SystemLanguage.mjs): only the primary UI
@@ -28,328 +29,251 @@
       if (lang !== 'zh') document.documentElement.setAttribute('data-lang-pending', '');
     })();
   </script>
-  <script src="site.js" defer></script>
+  <script src="site.js?v=c51dc32c" defer></script>
   <noscript><style>html[data-lang-pending] body > * { visibility: visible !important; }</style></noscript>
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#main" data-i18n="skip">跳至主要内容</a>
   <div class="grain" aria-hidden="true"></div>
 
   <header class="global-nav">
     <nav class="wrap nav" aria-label="主导航" data-i18n-aria="navLabel">
-      <a class="brand" href="#top" aria-label="NextKDE"><img src="assets/logo.svg" width="20" height="20" alt=""><span>NextKDE</span></a>
-      <div class="nav-links">
-        <a href="#highlights" data-i18n="navNew">新功能</a>
-        <a href="#design" data-i18n="navDesign">设计</a>
+      <a class="brand" href="#top" aria-label="NextKDE"><img src="assets/logo.svg" width="19" height="19" alt=""></a>
+      <div class="nav-links" id="nav-links">
+        <a href="#top">NextKDE</a>
+        <a href="#desktop" data-i18n="navDesktop">桌面</a>
         <a href="#apps" data-i18n="navApps">应用</a>
-        <a href="#compat" data-i18n="navCompat">兼容性</a>
-        <a href="https://github.com/NextKde/NextKde" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="#developers" data-i18n="navDevelopers">开发者</a>
+        <a href="https://github.com/NextKde/NextKde/blob/main/docs/README.zh-CN.md" data-en-href="https://github.com/NextKde/NextKde/blob/main/docs/README.md" data-i18n="devDocs">文档</a>
+        <a href="https://github.com/NextKde/NextKde/releases" data-i18n="navReleases">版本发布</a>
+        <a href="https://github.com/NextKde/NextKde">GitHub</a>
       </div>
       <div class="nav-actions">
+        <a href="#get" data-i18n="getNext">获取 NextKDE</a>
         <button id="language" class="language" aria-label="Switch to English">EN</button>
-        <a class="button small" href="#get" data-i18n="getNext">获取 NextKDE</a>
+        <button class="nav-menu" aria-controls="nav-links" aria-expanded="false" aria-label="主菜单" data-i18n-aria="navMenu">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2.5 6h13"/><path d="M2.5 12h13"/></svg>
+        </button>
       </div>
     </nav>
   </header>
 
-  <nav class="sub-nav" aria-label="页面导航" data-i18n-aria="subNavLabel">
-    <div class="sub-nav-inner">
-      <a class="pill" href="#top" data-i18n="subOverview">概览</a>
-      <a class="pill" href="#highlights" data-i18n="subNew">新功能</a>
-      <a class="pill" href="#design" data-i18n="subDesign">设计</a>
-      <a class="pill" href="#apps" data-i18n="subApps">应用</a>
-      <a class="pill" href="#more" data-i18n="subMore">更多</a>
-      <a class="pill" href="#compat" data-i18n="subCompat">兼容性</a>
-      <a class="pill pill-link" href="https://github.com/NextKde/NextKde" target="_blank" rel="noopener">
-        <img src="assets/logo.svg" width="14" height="14" alt=""><span>NextKDE</span>
-      </a>
-    </div>
-  </nav>
-
   <main id="main">
-    <section class="hero" id="top">
-      <div class="hero-halo" aria-hidden="true"></div>
-      <div class="wrap hero-copy">
-        <p class="version reveal">NextKDE 0.1.1</p>
-        <h1 class="reveal" data-i18n="heroTitle">液态玻璃。<br><span class="sheen">桌面再一次变得顺手。</span></h1>
-        <p class="hero-note reveal" data-i18n="heroNote">为 KDE Plasma 6 与 Wayland 构建。基于 Quickshell 与 KWin。</p>
-        <div class="actions reveal">
-          <a class="button" href="#get" data-i18n="heroCta">安装 NextKDE</a>
-          <a class="link arrow" href="#highlights" data-i18n="heroMore">看看有什么新东西</a>
-        </div>
-      </div>
-
-      <div class="hero-stage" id="hero-stage">
-        <div class="device reveal">
-          <div class="device-bezel">
-            <figure class="shot shot-desktop shot-real">
-              <img src="assets/desktop.png" width="3840" height="2160" fetchpriority="high"
-                   alt="NextKDE desktop: top bar, floating Dock, desktop widgets and the Theme settings page"
-                   data-i18n-alt="heroAlt">
-            </figure>
+    <section class="highlights" id="highlights" aria-labelledby="highlights-title">
+      <h1 id="highlights-title" data-i18n="highlightsTitle">探索 NextKDE 新功能。</h1>
+      <div class="reel" tabindex="0" role="group" aria-labelledby="highlights-title">
+        <figure class="clip clip-widgets" data-clip="widgets">
+          <video width="2520" height="1360" muted playsinline preload="none" aria-hidden="true"
+                 poster="assets/highlights/Widgets.webp?v=4b3bd76c" data-src="assets/highlights/Widgets.mp4?v=9df8dba6"></video>
+          <figcaption data-i18n="clipWidgets">桌面组件。添加音乐组件，拖动边角调整大小。</figcaption>
+        </figure>
+        <figure class="clip clip-preview" data-clip="wallpaper">
+          <video width="2520" height="1360" muted playsinline preload="none" aria-hidden="true"
+                 poster="assets/highlights/Wallpaper-Preview.webp?v=dee69717" data-src="assets/highlights/Wallpaper-Preview.mp4?v=9e80168d"></video>
+          <figcaption data-i18n="clipPreview">壁纸预览。先看看新壁纸在桌面上的效果。</figcaption>
+        </figure>
+        <figure class="clip clip-fullscreen">
+          <div class="ipad-frame" aria-hidden="true">
+            <video width="2560" height="1440" muted playsinline preload="none"
+                   poster="assets/highlights/Fullscreen.webp" data-src="assets/highlights/Fullscreen.mp4"></video>
           </div>
-          <div class="device-floor" aria-hidden="true"></div>
-        </div>
-
-        <!-- Real window chrome, captured from a running session: continuous
-             corners, edge shadow and the glass backdrop. -->
-        <figure class="float-card float-control" aria-hidden="true">
-          <img src="assets/window-glass.png" width="1582" height="980" loading="lazy" alt="">
+          <figcaption data-i18n="clipFullscreen">全屏启动器。左右翻页，浏览所有应用。</figcaption>
+        </figure>
+        <figure class="clip clip-stage">
+          <video width="2560" height="1440" muted playsinline preload="none" aria-hidden="true"
+                 poster="assets/highlights/Stage-Manager.webp?v=80deef9e" data-src="assets/highlights/Stage-Manager.mp4?v=21424b5d"></video>
+          <figcaption data-i18n="clipStage">台前调度。点按侧边栏，切换窗口。</figcaption>
+        </figure>
+        <figure class="clip clip-dock">
+          <video width="2520" height="1360" muted playsinline preload="none" aria-hidden="true"
+                 poster="assets/highlights/Dock.webp" data-src="assets/highlights/Dock.mp4"></video>
+          <figcaption data-i18n="clipDock">Dock。指针滑过，图标随之放大。</figcaption>
+        </figure>
+        <figure class="clip clip-control">
+          <video width="2520" height="1360" muted playsinline preload="none" aria-hidden="true"
+                 poster="assets/highlights/Control-Center.webp" data-src="assets/highlights/Control-Center.mp4"></video>
+          <figcaption data-i18n="clipControl">控制中心。在顶栏就能调节亮度和音量。</figcaption>
+        </figure>
+        <figure class="clip clip-launcher">
+          <video width="2520" height="1360" muted playsinline preload="none" aria-hidden="true"
+                 poster="assets/highlights/Launcher.webp" data-src="assets/highlights/Launcher.mp4"></video>
+          <figcaption data-i18n="clipLauncher">启动器。输入几个字，就能找到应用。</figcaption>
+        </figure>
+        <figure class="clip clip-spatial" data-clip="spatial">
+          <video width="2560" height="1600" muted playsinline preload="none" aria-hidden="true"
+                 poster="assets/highlights/Spatial-Wallpaper.webp?v=f06e40dc" data-src="assets/highlights/Spatial-Wallpaper.mp4?v=063bd371"></video>
+          <figcaption data-i18n="clipSpatial">空间壁纸。移动指针，感受画面的纵深。</figcaption>
         </figure>
       </div>
-
-      <div class="scroll-cue reveal" aria-hidden="true"><span></span></div>
-    </section>
-
-    <section class="statement">
-      <div class="wrap">
-        <p class="statement-text reveal" data-i18n="statement">玻璃不是装饰。<br><span>它在 KWin 合成器里折射你窗口后面的光。</span></p>
+      <div class="reel-controls" hidden>
+        <div class="dots" role="group" aria-label="选择视频" data-i18n-aria="dotsLabel"></div>
+        <button class="reel-toggle" aria-label="播放视频">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="currentColor" aria-hidden="true">
+            <path class="play" d="M5 4Q5 1 8 2.7L19 9.4Q21.5 11 19 12.6L8 19.3Q5 21 5 18Z"/>
+            <g class="pause"><rect x="3" y="2" width="6" height="18" rx="2"/><rect x="13" y="2" width="6" height="18" rx="2"/></g>
+          </svg>
+        </button>
       </div>
     </section>
 
-    <section class="section section--raised highlights" id="highlights">
-      <div class="wrap">
-        <p class="eyebrow reveal" data-i18n="hlEyebrow">新功能</p>
-        <h2 class="reveal" data-i18n="highlightsTitle">看看 NextKDE<br>带来了什么。</h2>
-      </div>
-      <div class="wrap">
-        <div class="tabs reveal" role="tablist" aria-label="选择新功能" data-i18n-aria="tabsLabel">
-          <button class="pill tab" role="tab" id="tab-glass" aria-controls="stage" aria-selected="true" tabindex="0" data-slide="0" data-i18n="tabGlass">液态玻璃</button>
-          <button class="pill tab" role="tab" id="tab-dock" aria-controls="stage" aria-selected="false" tabindex="-1" data-slide="1" data-i18n="tabDock">Dock</button>
-          <button class="pill tab" role="tab" id="tab-launcher" aria-controls="stage" aria-selected="false" tabindex="-1" data-slide="2" data-i18n="tabLauncher">启动器</button>
-          <button class="pill tab" role="tab" id="tab-control" aria-controls="stage" aria-selected="false" tabindex="-1" data-slide="3" data-i18n="tabControl">控制中心</button>
-          <button class="pill tab" role="tab" id="tab-overview" aria-controls="stage" aria-selected="false" tabindex="-1" data-slide="4" data-i18n="tabOverview">总览</button>
-          <button class="pill tab" role="tab" id="tab-clipboard" aria-controls="stage" aria-selected="false" tabindex="-1" data-slide="5" data-i18n="tabClipboard">剪贴板</button>
+    <section class="themes" id="desktop" aria-labelledby="themes-title" data-view="desktop">
+      <div class="theme-heading" id="design">
+        <div>
+          <h2 id="themes-title" data-i18n="themesTitle">一个桌面，两种风格。</h2>
+          <p data-i18n="themesLead">从液态玻璃的通透，到 Material Design 的丰富色彩。</p>
         </div>
-
-        <div class="stage reveal" id="stage" role="tabpanel" aria-labelledby="tab-glass" tabindex="0">
-          <div class="stage-track" id="stage-track"></div>
-          <div class="stage-controls">
-            <div class="dots" id="dots" role="group" aria-label="切换幻灯片" data-i18n-aria="dotsLabel"></div>
-            <button class="stage-toggle" id="stage-toggle" aria-label="暂停自动播放">
-              <span class="pause-icon" aria-hidden="true"></span>
-            </button>
+        <div class="theme-modes" role="group" aria-label="对比视图" data-i18n-aria="themeModes">
+          <button data-view="desktop" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M8 21h8m-4-3v3"/></svg>
+            <span data-i18n="navDesktop">桌面</span>
+          </button>
+          <button data-view="settings" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m6 0h8M3 17h8m6 0h4"/><circle cx="10" cy="7" r="3"/><circle cx="14" cy="17" r="3"/></svg>
+            <span data-i18n="themeSettings">设置</span>
+          </button>
+        </div>
+      </div>
+      <figure>
+        <div class="theme-stage" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"
+             aria-label="左侧液态玻璃，右侧 Material Design" data-i18n-aria="themeSlider" aria-describedby="theme-hint">
+          <div class="theme-scene" aria-hidden="true">
+            <img width="3840" height="2160" src="assets/themes/material.webp" loading="lazy" alt="" draggable="false">
+            <img class="theme-settings" src="assets/themes/material-settings.webp" width="1800" height="1612" loading="lazy" alt="" draggable="false">
           </div>
+          <div class="theme-scene theme-glass" aria-hidden="true">
+            <img width="3840" height="2160" src="assets/themes/glass.webp" loading="lazy" alt="" draggable="false">
+            <img class="theme-settings" src="assets/themes/glass-settings.webp" width="1800" height="1612" loading="lazy" alt="" draggable="false">
+          </div>
+          <span class="theme-divider" aria-hidden="true">
+            <svg viewBox="0 0 32 24"><path d="m11 6-6 6 6 6m10-12 6 6-6 6"/></svg>
+          </span>
         </div>
-      </div>
+        <figcaption>
+          <button data-split="100" data-i18n="themeGlass" aria-label="仅显示液态玻璃" data-i18n-aria="showGlass">液态玻璃</button>
+          <button data-split="50" aria-label="将分界线移回中间" data-i18n-aria="centerThemes">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20m-5-5 5 5-5 5M7 7l-5 5 5 5"/></svg>
+            <span id="theme-hint" data-i18n="themeHint">拖动分界线对比</span>
+          </button>
+          <button data-split="0" aria-label="仅显示 Material Design" data-i18n-aria="showMaterial">Material Design</button>
+        </figcaption>
+      </figure>
     </section>
 
-    <section class="section section--raised design" id="design">
-      <div class="wrap">
-        <p class="eyebrow reveal" data-i18n="designEyebrow">外观</p>
-        <h2 class="reveal" data-i18n="designTitle">材质是真的。<br>参数也是真的。</h2>
-        <p class="section-lead reveal" data-i18n="designLead">NextKDE 自带一个 KWin 玻璃效果：折射、边缘光、连续圆角，以及按区域分别控制的模糊。设置里的三个预设和两个强度滑块，都在下面这一组里。</p>
-      </div>
-
-      <div class="wrap">
-        <!-- The real effect, not a CSS impression of it: neon light refracted
-             through the KWin glass pass, photographed from the running shell. -->
-        <figure class="feature-media reveal">
-          <img src="assets/glass-refraction.jpg" width="1800" height="901" loading="lazy"
-               alt="Neon light in a forest refracted through four glass panels rendered by the KWin effect"
-               data-i18n-alt="glassRefractionAlt">
+    <section class="apps" id="apps" aria-labelledby="apps-title">
+      <header>
+        <p data-i18n="appsEyebrow">NextKDE 全家桶</p>
+        <h2 id="apps-title" data-i18n="appsTitle">日常所用，尽在手边。</h2>
+      </header>
+      <div class="suite-track" id="suite-track" role="group" aria-labelledby="apps-title" tabindex="0">
+        <figure class="shot shot-real">
+          <img src="assets/suite/notes.webp" width="1760" height="1089" loading="lazy" draggable="false" alt="NextNotes" data-i18n-alt="suiteNotes">
+          <figcaption><img src="assets/icons/notes.svg" width="36" height="36" alt="" draggable="false">
+            <span><strong id="app-notes" data-i18n="suiteNotes">NextNotes</strong> <span data-i18n="suiteNotesCopy">写好笔记，按标题分节，直接开始演示。</span></span>
+            <a class="suite-repo" id="repo-notes" aria-labelledby="app-notes repo-notes" href="https://github.com/NextKde/NkNotes" target="_blank" rel="noopener">GitHub · NkNotes <span aria-hidden="true">↗</span></a>
+          </figcaption>
+        </figure>
+        <figure class="shot shot-real">
+          <img src="assets/suite/photos.webp" width="1760" height="1108" loading="lazy" draggable="false" alt="NkPhotos（开发版）" data-i18n-alt="suitePhotos">
+          <figcaption><img src="assets/icons/photos.svg" width="36" height="36" alt="" draggable="false">
+            <span><strong id="app-photos" data-i18n="suitePhotos">NkPhotos（开发版）</strong> <span data-i18n="suitePhotosCopy">按年月日回看照片，或把喜欢的瞬间收进相簿。</span></span>
+            <a class="suite-repo" id="repo-photos" aria-labelledby="app-photos repo-photos" href="https://github.com/NextKde/NkPhotos" target="_blank" rel="noopener">GitHub · NkPhotos <span aria-hidden="true">↗</span></a>
+          </figcaption>
+        </figure>
+        <figure class="shot shot-real">
+          <img src="assets/suite/music.webp" width="1744" height="1140" loading="lazy" draggable="false" alt="KMusic" data-i18n-alt="suiteMusic">
+          <figcaption><img src="assets/icons/music.svg" width="36" height="36" alt="" draggable="false">
+            <span><strong id="app-music" data-i18n="suiteMusic">KMusic</strong> <span data-i18n="suiteMusicCopy">本地收藏和在线歌单，都在同一个侧边栏。</span></span>
+            <a class="suite-repo" id="repo-music" aria-labelledby="app-music repo-music" href="https://github.com/NextKde/NkMusic" target="_blank" rel="noopener">GitHub · NkMusic <span aria-hidden="true">↗</span></a>
+          </figcaption>
+        </figure>
+        <figure class="shot shot-real">
+          <img src="assets/suite/calendar.webp" width="1760" height="1104" loading="lazy" draggable="false" alt="日历" data-i18n-alt="suiteCalendar">
+          <figcaption><img src="assets/icons/calendar.svg" width="36" height="36" alt="" draggable="false">
+            <span><strong id="app-calendar" data-i18n="suiteCalendar">日历</strong> <span data-i18n="suiteCalendarCopy">切换到月视图，一眼看清这个月的安排。</span></span>
+            <a class="suite-repo" id="repo-calendar" aria-labelledby="app-calendar repo-calendar" href="https://github.com/NextKde/kos-apps/tree/main/apps/org.nextks.calendar" target="_blank" rel="noopener">GitHub · kos-apps <span aria-hidden="true">↗</span></a>
+          </figcaption>
+        </figure>
+        <figure class="shot shot-real">
+          <img src="assets/suite/todo.webp" width="1639" height="1140" loading="lazy" draggable="false" alt="日历里的待办" data-i18n-alt="suiteTodo">
+          <figcaption><img src="assets/icons/todo.svg" width="36" height="36" alt="" draggable="false">
+            <span><strong id="app-todo" data-i18n="suiteTodo">日历里的待办</strong> <span data-i18n="suiteTodoCopy">给待办设好提醒，再看看今天还有哪些事。</span></span>
+            <a class="suite-repo" id="repo-todo" aria-labelledby="app-todo repo-todo" href="https://github.com/NextKde/kos-apps/tree/main/apps/org.nextks.calendar" target="_blank" rel="noopener">GitHub · kos-apps <span aria-hidden="true">↗</span></a>
+          </figcaption>
+        </figure>
+        <figure class="shot shot-real">
+          <img src="assets/suite/calculator.webp" width="733" height="1140" loading="lazy" draggable="false" alt="计算器" data-i18n-alt="suiteCalculator">
+          <figcaption><img src="assets/icons/calculator.svg" width="36" height="36" alt="" draggable="false">
+            <span><strong id="app-calculator" data-i18n="suiteCalculator">计算器</strong> <span data-i18n="suiteCalculatorCopy">随手算一笔，结果就在眼前。</span></span>
+            <a class="suite-repo" id="repo-calculator" aria-labelledby="app-calculator repo-calculator" href="https://github.com/NextKde/kos-apps/tree/main/apps/org.nextks.calculator" target="_blank" rel="noopener">GitHub · kos-apps <span aria-hidden="true">↗</span></a>
+          </figcaption>
+        </figure>
+        <figure class="shot shot-real">
+          <img src="assets/suite/weather.webp" width="1756" height="1140" loading="lazy" draggable="false" alt="天气" data-i18n-alt="suiteWeather">
+          <figcaption><img src="assets/icons/weather.svg" width="36" height="36" alt="" draggable="false">
+            <span><strong id="app-weather" data-i18n="suiteWeather">天气</strong> <span data-i18n="suiteWeatherCopy">出门前看看逐小时预报，旅行前查查未来十天的天气。</span></span>
+            <a class="suite-repo" id="repo-weather" aria-labelledby="app-weather repo-weather" href="https://github.com/NextKde/kos-apps/tree/main/apps/org.nextks.weather" target="_blank" rel="noopener">GitHub · kos-apps <span aria-hidden="true">↗</span></a>
+          </figcaption>
+        </figure>
+        <figure class="shot shot-real">
+          <img src="assets/suite/mail.webp" width="1760" height="1042" loading="lazy" draggable="false" alt="NkMail" data-i18n-alt="suiteMail">
+          <figcaption><img src="assets/icons/mail.svg" width="36" height="36" alt="" draggable="false">
+            <span><strong id="app-mail" data-i18n="suiteMail">NkMail</strong> <span data-i18n="suiteMailCopy">在统一收件箱里，一次查看多个账号的来信。</span></span>
+            <a class="suite-repo" id="repo-mail" aria-labelledby="app-mail repo-mail" href="https://github.com/NextKde/NkMail" target="_blank" rel="noopener">GitHub · NkMail <span aria-hidden="true">↗</span></a>
+          </figcaption>
+        </figure>
+        <figure class="shot shot-real">
+          <img src="assets/suite/shot.webp" width="1760" height="1114" loading="lazy" draggable="false" alt="NkShot（原型）" data-i18n-alt="suiteShot">
+          <figcaption><img src="assets/icons/shot.svg" width="36" height="36" alt="" draggable="false">
+            <span><strong id="app-shot" data-i18n="suiteShot">NkShot（原型）</strong> <span data-i18n="suiteShotCopy">截取屏幕的一角，标出重点，或直接提取文字。</span></span>
+            <a class="suite-repo" id="repo-shot" aria-labelledby="app-shot repo-shot" href="https://github.com/NextKde/NkShot" target="_blank" rel="noopener">GitHub · NkShot <span aria-hidden="true">↗</span></a>
+          </figcaption>
         </figure>
       </div>
-
-      <div class="wrap">
-        <div class="glass-lab reveal">
-          <div class="glass-controls">
-            <div class="glass-controls-head">
-              <p class="eyebrow" data-i18n="labEyebrow">材质</p>
-              <p data-i18n="labCopy">三种预设与两个滑块，就是设置里「液态玻璃」一页的全部。</p>
-            </div>
-            <div class="preset-row" role="group" aria-label="玻璃预设" data-i18n-aria="presetLabel">
-              <button class="preset" data-preset="liquid" aria-pressed="true" data-i18n="presetLiquid">液态玻璃</button>
-              <button class="preset" data-preset="soft" aria-pressed="false" data-i18n="presetSoft">柔光玻璃</button>
-              <button class="preset" data-preset="frosted" aria-pressed="false" data-i18n="presetFrosted">磨砂玻璃</button>
-            </div>
-            <label class="glass-control">
-              <span class="control-row"><span data-i18n="controlBlur">模糊强度</span><output id="blur-out">58</output></span>
-              <input id="blur" type="range" min="0" max="100" value="58" aria-label="调整模糊强度" data-i18n-aria="blurLabel">
-            </label>
-            <label class="glass-control">
-              <span class="control-row"><span data-i18n="controlLiquid">液态强度</span><output id="liquid-out">100</output></span>
-              <input id="liquid" type="range" min="0" max="100" value="100" aria-label="调整液态强度" data-i18n-aria="liquidLabel">
-            </label>
-            <p class="control-note" data-i18n="controlNote">这两项与设置里的滑块一致。Material 外观只走模糊，不开启折射。</p>
-          </div>
-
-          <!-- A live sample sits beside the controls so the sliders still
-               demonstrate what they change; it is labelled as a sample. -->
-          <div class="glass-preview">
-            <div class="glass-wall" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div class="glass-sample" id="glass-sample">
-              <span data-i18n="glassSample">液态玻璃</span>
-            </div>
-            <p class="glass-caption" data-i18n="glassCaption">实时采样。拖动滑块，看这层玻璃的厚度变化。</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="gallery-wrap">
-        <div class="gallery reveal">
-          <article class="g-card">
-            <figure class="shot shot-square"><span class="shot-label" data-i18n="shotTopbar">顶栏截图</span></figure>
-            <h3 data-i18n="d1Title">顶栏。<br>浮在内容之上。</h3>
-            <p data-i18n="d1Copy">三种形态：全宽、浮动胶囊、完全透明。智能隐藏时，只在窗口压过来时才让位。</p>
-          </article>
-          <article class="g-card">
-            <figure class="shot shot-square"><span class="shot-label" data-i18n="shotDockCard">Dock 截图</span></figure>
-            <h3 data-i18n="d2Title">Dock。<br>伸手就够得到。</h3>
-            <p data-i18n="d2Copy">悬停放大 100–300%，窗口缩略图带关闭按钮，底、左、右三向停靠；还能与顶栏合成一条。</p>
-          </article>
-          <article class="g-card">
-            <figure class="shot shot-square"><span class="shot-label" data-i18n="shotControl">控制中心截图</span></figure>
-            <h3 data-i18n="d3Title">控制中心。<br>一眼，一格。</h3>
-            <p data-i18n="d3Copy">Wi-Fi、蓝牙、亮度、声音、勿扰、夜灯、截图、常亮与电源，都在同一块玻璃面板里。</p>
-          </article>
-          <article class="g-card">
-            <figure class="shot shot-square"><span class="shot-label" data-i18n="shotMaterial">Material 外观截图</span></figure>
-            <h3 data-i18n="d4Title">Material。<br>另一种表达。</h3>
-            <p data-i18n="d4Copy">从壁纸取色的 Monet 调色板，以及中国传统色与日本传统色两套本地生成方案。</p>
-          </article>
-        </div>
+      <div class="suite-controls" hidden>
+        <button aria-controls="suite-track" aria-label="上一张" data-i18n-aria="suitePrev" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button aria-controls="suite-track" aria-label="下一张" data-i18n-aria="suiteNext"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
       </div>
     </section>
 
-    <section class="section section--raised desktop" id="desktop">
+    <section class="section section--light more" id="more" aria-labelledby="more-title">
       <div class="wrap">
-        <p class="eyebrow reveal" data-i18n="widgetsEyebrow">桌面</p>
-        <h2 class="reveal" data-i18n="widgetsTitle">七种组件。<br>桌面也是工作台。</h2>
-        <p class="section-lead reveal" data-i18n="widgetsLead">时钟、天气、日历、待办、系统、活动、音乐，每种三档尺寸，拖动重排，右键改大小。桌面文件也能像文件夹一样整理。</p>
-      </div>
-      <div class="gallery-wrap">
-        <div class="gallery reveal">
-          <article class="g-card">
-            <figure class="shot shot-square"><span class="shot-label" data-i18n="shotWidgetClock">时钟组件截图</span></figure>
-            <h3 data-i18n="w1Title">时钟。</h3>
-            <p data-i18n="w1Copy">花形模拟表盘，附带可开始、暂停、续跑的倒计时。</p>
-          </article>
-          <article class="g-card">
-            <figure class="shot shot-square"><span class="shot-label" data-i18n="shotWidgetCal">日历组件截图</span></figure>
-            <h3 data-i18n="w2Title">日历与待办。</h3>
-            <p data-i18n="w2Copy">日程与农历同屏；待办来自同一个 PIM 服务，改一处同步两边。</p>
-          </article>
-          <article class="g-card">
-            <figure class="shot shot-square"><span class="shot-label" data-i18n="shotWidgetSys">系统组件截图</span></figure>
-            <h3 data-i18n="w3Title">系统。</h3>
-            <p data-i18n="w3Copy">CPU、内存、存储环，CPU 频率与运行时长热力图。</p>
-          </article>
-          <article class="g-card">
-            <figure class="shot shot-square"><span class="shot-label" data-i18n="shotWidgetFiles">桌面文件截图</span></figure>
-            <h3 data-i18n="w4Title">桌面文件。</h3>
-            <p data-i18n="w4Copy">重命名、复制、移到回收站、选择打开方式，按名称 / 类型 / 修改时间排列；文件夹还能改颜色和 emoji。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--light apps" id="apps">
-      <div class="wrap">
-        <p class="eyebrow reveal" data-i18n="appsEyebrow">应用</p>
-        <h2 class="reveal" data-i18n="appsTitle">四个独立应用。<br>同一套语言。</h2>
-        <p class="section-lead reveal" data-i18n="appsLead">日历、计算器、待办与天气是独立的 Qt Quick 应用，独立进程、独立窗口，由 <code>kosctl install apps</code> 一起安装。KMusic 通过设置里的应用商店安装；ListenFree 是需要显式选择的播放器。</p>
-      </div>
-      <div class="gallery-wrap">
-        <div class="gallery reveal">
-          <article class="g-card">
-            <figure class="shot shot-app shot-calendar"><span class="shot-label" data-i18n="shotCalendar">日历截图</span></figure>
-            <h3 data-i18n="a1Title"><img class="app-ic" src="assets/icons/calendar.svg" alt="">日历。</h3>
-            <p data-i18n="a1Copy">日 / 周 / 月 / 年四视图，Ctrl+N 新建、Ctrl+1–4 切换、Ctrl+F 搜索，支持 iCalendar 导入导出。</p>
-          </article>
-          <article class="g-card">
-            <figure class="shot shot-app shot-calc"><span class="shot-label" data-i18n="shotCalc">计算器截图</span></figure>
-            <h3 data-i18n="a2Title"><img class="app-ic" src="assets/icons/calculator.svg" alt="">计算器。</h3>
-            <p data-i18n="a2Copy">基础 / 科学 / 换算三种模式，13 类单位，100 条可回溯历史，键盘直接输入。汇率是带日期的离线快照。</p>
-          </article>
-          <article class="g-card">
-            <figure class="shot shot-app shot-todo"><span class="shot-label" data-i18n="shotTodo">待办截图</span></figure>
-            <h3 data-i18n="a3Title"><img class="app-ic" src="assets/icons/todo.svg" alt="">待办。</h3>
-            <p data-i18n="a3Copy">收件箱、今天、计划、日历、已完成五个视图，优先级、截止时间、重复与提醒。</p>
-          </article>
-          <article class="g-card">
-            <figure class="shot shot-app shot-weather"><span class="shot-label" data-i18n="shotWeather">天气截图</span></figure>
-            <h3 data-i18n="a4Title"><img class="app-ic" src="assets/icons/weather.svg" alt="">天气。</h3>
-            <p data-i18n="a4Copy">随天气变化的动态天空，可搜索并保存多个城市；当前、逐小时与七天预报，空气质量、风向与月相。断网时保留最后一次完整预报并标明已过期。</p>
-          </article>
-        </div>
-      </div>
-
-      <div class="wrap music-block reveal">
-        <div class="music-copy">
-          <p class="eyebrow" data-i18n="musicEyebrow">音乐</p>
-          <h2 data-i18n="musicTitle"><img class="app-ic" src="assets/icons/music.svg" alt="">两种选择，<br>都留在原生播放器里。</h2>
-          <p class="section-lead" data-i18n="musicCopy">KMusic 由设置里的应用商店安装，校验固定提交与哈希。ListenFree 需要显式选择，首次构建会下载并校验它自己的音频 SDK。</p>
-          <a class="link arrow" href="https://github.com/NextKde/KMusic" target="_blank" rel="noopener" data-i18n="musicLink">了解 KMusic</a>
-        </div>
-        <figure class="shot shot-music shot-real">
-          <img src="assets/kmusic.png" width="2101" height="1381" loading="lazy"
-               alt="KMusic 发现页：歌单精选、新歌速递与底部播放栏"
-               data-i18n-alt="musicAlt">
-        </figure>
-      </div>
-    </section>
-
-    <section class="section section--light more" id="more">
-      <div class="wrap">
-        <p class="eyebrow reveal" data-i18n="moreEyebrow">细节</p>
-        <h2 class="reveal" data-i18n="moreTitle">还有更多。</h2>
-      </div>
-      <div class="wrap">
+        <h2 id="more-title" class="reveal" data-i18n="moreTitle">还有更多精彩。</h2>
         <div class="more-grid">
           <article class="more-item reveal">
-            <span class="tile" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="3"/><path d="M6.5 10h2M6.5 14h2M10.5 10h2M10.5 14h2M14.5 10h2M14.5 14h2M18.5 10h1M18.5 14h1"/></svg>
-            </span>
-            <p><strong data-i18n="m1Title">七个全局快捷键。</strong><span data-i18n="m1Copy">Meta+Space 启动器、Meta+Shift+Space 快速搜索、Meta+B 控制中心、Meta+Tab 总览、Meta+V 剪贴板。全部可改。</span></p>
+            <svg aria-hidden="true" viewBox="0 0 40 40" color="#333339" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M6 28V8l9 6q5-2 10 0l9-6v20q-14 10-28 0Z"/><path stroke="white" d="M14 20v3m12-3v3m-8 3 2 1 2-1"/><path stroke="#f59766" stroke-width="4" d="M4 32h32"/></svg>
+            <p><strong data-i18n="m1Title">灵动小伴。</strong><span data-i18n="m1Copy">让小黑猫从 Dock 探出头，用你写的气泡台词提醒你起身走走。</span></p>
           </article>
           <article class="more-item reveal">
-            <span class="tile" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 0 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M10.5 19a1.8 1.8 0 0 0 3 0"/></svg>
-            </span>
-            <p><strong data-i18n="m2Title">通知中心。</strong><span data-i18n="m2Copy">横幅内联回复、按应用分组、50 条会话历史、按应用屏蔽与勿扰。</span></p>
+            <svg aria-hidden="true" viewBox="0 0 40 40" color="#0071e3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="7" width="24" height="29" rx="5" fill="currentColor" fill-opacity=".12"/><rect x="14" y="4" width="12" height="7" rx="3" fill="currentColor"/><path d="M14 18h12m-12 6h8m-8 6h5"/></svg>
+            <p><strong data-i18n="m2Title">剪贴板历史。</strong><span data-i18n="m2Copy">按 Meta+V 找回复制过的文字和图片。清空历史时，置顶的内容依然保留。</span></p>
           </article>
           <article class="more-item reveal">
-            <span class="tile" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2"/></svg>
-            </span>
-            <p><strong data-i18n="m3Title">锁屏与登录。</strong><span data-i18n="m3Copy">iPadOS 风格的玻璃时钟锁屏，带天气、月历与歌词；另有配套的 SDDM 登录主题。</span></p>
+            <svg aria-hidden="true" viewBox="0 0 40 40" color="#ad46cd" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v28M20 6v28M32 6v28"/><g fill="currentColor"><circle cx="8" cy="15" r="3.5"/><circle cx="20" cy="27" r="3.5"/><circle cx="32" cy="11" r="3.5"/></g></svg>
+            <p><strong data-i18n="m3Title">应用混音。</strong><span data-i18n="m3Copy">通话时，单独调低浏览器的音量，让对方的声音更清楚。</span></p>
           </article>
           <article class="more-item reveal">
-            <span class="tile" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 20V9"/></svg>
-            </span>
-            <p><strong data-i18n="m4Title">壁纸转场。</strong><span data-i18n="m4Copy">15 种转场、5 套内置主题、幻灯片与颜色模式。接管 Plasma 壁纸，随时可以还原。</span></p>
+            <svg aria-hidden="true" viewBox="0 0 40 40" color="#158ed6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" fill-opacity=".2" d="M3 13V9q0-3 3-3h10l5 5h13q3 0 3 3v15q0 4-4 4H7q-4 0-4-4Z"/><path d="M3 16h34"/><path fill="currentColor" d="m16 25 4 3 6-7"/></svg>
+            <p><strong data-i18n="m4Title">桌面文件。</strong><span data-i18n="m4Copy">复制截图后，在桌面按 Ctrl+V 就能保存成 PNG。还可以用颜色和表情标记文件夹。</span></p>
           </article>
           <article class="more-item reveal">
-            <span class="tile" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16M4 16h16"/><circle cx="9" cy="8" r="2"/><circle cx="15" cy="16" r="2"/></svg>
-            </span>
-            <p><strong data-i18n="m5Title">统一窗口外观。</strong><span data-i18n="m5Copy">KWin 原生裁剪的连续圆角、贴边阴影、居中标题栏，以及可单独配置的三点按钮面板。</span></p>
+            <svg aria-hidden="true" viewBox="0 0 40 40" color="#e36c19" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="34" height="28" rx="5"/><rect x="8" y="11" width="10" height="18" rx="2" fill="currentColor"/><path d="M23 12h9v6h-9zm0 11h9v5h-9z"/></svg>
+            <p><strong data-i18n="m5Title">工作区总览。</strong><span data-i18n="m5Copy">按 Meta+Tab 展开所有虚拟桌面，直接切换或关闭窗口。</span></p>
           </article>
           <article class="more-item reveal">
-            <span class="tile" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"/></svg>
-            </span>
-            <p><strong data-i18n="m6Title">图标外观。</strong><span data-i18n="m6Copy">彩色、灰度或统一着色，不透明度可调；应用图标与托盘图标一起生效。</span></p>
+            <svg aria-hidden="true" viewBox="0 0 40 40" color="#159b65" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><g stroke-width="6"><path d="M7 31V21" opacity=".5"/><path d="M16 31V13"/><path d="M25 31V18" opacity=".68"/><path d="M34 31V6"/></g></svg>
+            <p><strong data-i18n="m6Title">活动时长。</strong><span data-i18n="m6Copy">看看今天最常用的应用，或用热力图回顾过去 60 天的使用习惯。</span></p>
           </article>
           <article class="more-item reveal">
-            <span class="tile" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 13h6l-1 8 8-10h-6l1-8Z"/></svg>
-            </span>
-            <p><strong data-i18n="m7Title">电源模式。</strong><span data-i18n="m7Copy">节能、平衡、性能三档，直接读系统 power-profiles-daemon，无电池也能用。</span></p>
+            <svg aria-hidden="true" viewBox="0 0 40 40" color="#565acc" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="17" r="12" fill="currentColor" fill-opacity=".1"/><path stroke-width="4" d="m26 26 9 9"/><path d="M11 17h12m-12 5h7"/></svg>
+            <p><strong data-i18n="m7Title">快速搜索。</strong><span data-i18n="m7Copy">用 Tab 在窗口、应用和剪贴板之间切换搜索范围。</span></p>
           </article>
           <article class="more-item reveal">
-            <span class="tile" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h9M10 8l4 4-4 4"/><path d="M17 6v12M20 9v6"/></svg>
-            </span>
-            <p><strong data-i18n="m8Title">降低动态。</strong><span data-i18n="m8Copy">设置里可关闭减少动态与减少透明度：动效时长归零，玻璃退成不透明底色。</span></p>
+            <svg aria-hidden="true" viewBox="0 0 40 40" color="#098d9d" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="26" height="21" rx="3"/><path d="M15 27v6m-7 0h11"/><rect x="22" y="14" width="16" height="19" rx="2" fill="currentColor"/><path stroke="white" d="M28 29h4"/></svg>
+            <p><strong data-i18n="m8Title">多屏布局。</strong><span data-i18n="m8Copy">每台显示器都能记住自己的组件位置。桌面图标还可以按类别收起，分类查找。</span></p>
           </article>
           <article class="more-item reveal">
-            <span class="tile" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg>
-            </span>
-            <p><strong data-i18n="m9Title">中英双语。</strong><span data-i18n="m9Copy">跟随系统语言，设置里也能手动切换，即时生效，无需重启。</span></p>
+            <svg aria-hidden="true" viewBox="0 0 40 40" color="#e43b60" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 28V10l19-4v18M15 16l19-4" stroke-width="3"/><g fill="currentColor"><ellipse cx="10" cy="29" rx="5" ry="4"/><ellipse cx="29" cy="25" rx="5" ry="4"/></g></svg>
+            <p><strong data-i18n="m9Title">音乐与歌词。</strong><span data-i18n="m9Copy">桌面唱片随专辑封面变换配色。在 Dock 切歌，有歌词时还能同步跟唱。</span></p>
           </article>
         </div>
       </div>
@@ -361,50 +285,125 @@
              action, then the supported list. A section title above it would
              say the same thing twice. -->
         <div class="compat-panel reveal">
-          <h2 class="compat-panel-title" data-i18n="compatPanelTitle">NextKDE 0.1.1 可在下列环境中运行。</h2>
-          <a class="button" href="https://github.com/NextKde/NextKde/releases" target="_blank" rel="noopener" data-i18n="browseReleases">浏览版本</a>
+          <h2 class="compat-panel-title" data-i18n="compatPanelTitle">NextKDE 0.2.0<br>系统要求</h2>
+          <a class="button" href="https://github.com/NextKde/NextKde/releases/tag/v0.2.0" target="_blank" rel="noopener" data-i18n="browseReleases">查看发布说明</a>
           <dl class="spec-strip">
             <div><dt>KWin</dt><dd>6.6<sup class="plus">+</sup></dd></div>
             <div><dt>Quickshell</dt><dd>0.3.x</dd></div>
             <div><dt>Qt</dt><dd>6.6<sup class="plus">+</sup></dd></div>
-            <div><dt data-i18n="specSession">会话</dt><dd>Wayland</dd></div>
+            <div><dt>KDE Plasma 6</dt><dd>Wayland</dd></div>
           </dl>
           <ul class="compat-cols">
-            <li>Arch Linux <span data-i18n="recipeTag">依赖配方</span></li>
-            <li>Debian 13 <span data-i18n="recipeTag">依赖配方</span></li>
-            <li>Ubuntu 26.04 <span data-i18n="recipeTag">依赖配方</span></li>
-            <li>Fedora 44 <span data-i18n="communityTag">社区贡献</span></li>
-            <li>NixOS <span data-i18n="flakeTag">Flake</span></li>
-            <li><a class="link arrow" href="https://github.com/NextKde/NextKde/blob/main/docs/GettingStarted.zh-CN.md" id="guide-link" data-i18n="readGuide">查看安装指南</a></li>
+            <li><a href="https://github.com/NextKde/NextKde/blob/main/docs/GettingStarted.zh-CN.md#arch-linux" data-en-href="https://github.com/NextKde/NextKde/blob/main/docs/GettingStarted.md#arch-linux">Arch Linux</a> <span data-i18n="recipeTag">依赖清单</span></li>
+            <li><a href="https://github.com/NextKde/NextKde/blob/main/docs/GettingStarted.zh-CN.md#debian-13trixie" data-en-href="https://github.com/NextKde/NextKde/blob/main/docs/GettingStarted.md#debian-13-trixie">Debian 13</a> <span data-i18n="recipeTag">依赖清单</span></li>
+            <li><a href="https://github.com/NextKde/NextKde/blob/main/docs/GettingStarted.zh-CN.md#ubuntu-2604resolute" data-en-href="https://github.com/NextKde/NextKde/blob/main/docs/GettingStarted.md#ubuntu-2604-resolute">Ubuntu 26.04 LTS</a> <span data-i18n="testedTag">虚拟机升级实测</span></li>
+            <li><a href="https://github.com/NextKde/NextKde/blob/main/docs/GettingStarted.zh-CN.md#fedora-44社区提供" data-en-href="https://github.com/NextKde/NextKde/blob/main/docs/GettingStarted.md#fedora-44-community-contributed">Fedora 44</a> / <a href="https://github.com/NextKde/NextKde/blob/main/docs/GettingStarted.zh-CN.md#fedora-45社区提供" data-en-href="https://github.com/NextKde/NextKde/blob/main/docs/GettingStarted.md#fedora-45-community-contributed">Fedora 45</a> <span data-i18n="communityTag">社区贡献</span></li>
+            <li><a href="https://github.com/NextKde/NextKde/blob/main/docs/GettingStarted.zh-CN.md#opensuse-tumbleweed社区提供" data-en-href="https://github.com/NextKde/NextKde/blob/main/docs/GettingStarted.md#opensuse-tumbleweed-community-contributed">openSUSE Tumbleweed</a> <span data-i18n="communityTag">社区贡献</span></li>
+            <li><a href="https://github.com/NextKde/NextKde/blob/main/docs/nixos-quickstart.zh-CN.md" data-en-href="https://github.com/NextKde/NextKde/blob/main/docs/nixos-quickstart.md">NixOS</a> <span data-i18n="flakeTag">Flake</span></li>
           </ul>
-          <p class="compat-note" data-i18n="compatLead">发行版配方会随源码一起维护，但不等于每个发行版都通过了端到端验收。实际验收环境与结果写在发布说明里。</p>
+          <a class="link arrow" href="https://github.com/NextKde/NextKde/blob/main/docs/GettingStarted.zh-CN.md" data-en-href="https://github.com/NextKde/NextKde/blob/main/docs/GettingStarted.md" id="guide-link" data-i18n="readGuide">查看安装指南</a>
+          <p class="compat-note" data-i18n="compatLead">原生插件需要与 KWin 版本匹配的开发包。各发行版的依赖和安装步骤有所不同，实际测试范围请查看发布说明。</p>
         </div>
+      </div>
+    </section>
 
-        <div class="install-block reveal">
-          <div class="install-head">
-            <span data-i18n="installTitle">安装</span>
-            <button class="copy" id="copy-install" data-i18n="copy">复制</button>
+    <section class="section section--light setup" id="install" aria-labelledby="setup-title">
+      <div class="wrap">
+        <h2 id="setup-title" data-i18n="setupTitle">安装与更新。</h2>
+        <article class="setup-row">
+          <div class="setup-copy">
+            <h3 data-i18n="installTitle">从终端开始。</h3>
+            <p data-i18n="installNote">按安装指南备好依赖，再复制命令到终端。检查通过后，脚本会安装并启动 NextKDE。首次安装后，请注销并重新登录以加载 KWin 特效。</p>
+            <a class="link arrow" id="setup-guide" href="https://github.com/NextKde/NextKde/blob/main/docs/GettingStarted.zh-CN.md" data-en-href="https://github.com/NextKde/NextKde/blob/main/docs/GettingStarted.md" data-i18n="readGuide">查看安装指南</a>
           </div>
+          <div class="terminal">
+            <div class="terminal-bar">
+              <span aria-hidden="true"></span>
+              <span data-i18n="terminalTitle">终端 · 安装演示</span>
+              <button id="copy-install" data-i18n="copy">复制</button>
+            </div>
+            <div class="terminal-body">
 <pre id="install-code"><code>git clone --depth 1 https://github.com/NextKde/NextKde.git
 cd NextKde
 ./tools/kosctl update &amp;&amp;
 ./tools/kosctl doctor &amp;&amp;
 ./tools/kosctl install &amp;&amp;
 ./tools/kosctl start</code></pre>
-          <p class="install-note" data-i18n="installNote">应用单独安装：<code>./tools/kosctl install apps</code>。KWin 效果需要注销或重启后加载。</p>
-        </div>
+              <pre class="typing" aria-hidden="true" hidden></pre>
+              <div class="terminal-result">
+                <span aria-hidden="true">✓ Done</span>
+                <button id="replay" data-i18n="replay">重新播放</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="setup-row" id="update">
+          <div class="setup-copy">
+            <h3 data-i18n="updateTitle">在设置里更新。</h3>
+            <p data-i18n="updateCopy">通过 kosctl 安装后，打开「设置 → 关于」，选择稳定版或金丝雀版，点击「检查更新」。确认更新后，即使关闭设置窗口，更新也会在后台继续。</p>
+            <button class="link" id="zoom-update" aria-controls="update-detail" aria-expanded="true" data-i18n="zoomOut">查看原图</button>
+          </div>
+          <figure class="settings-demo">
+            <img src="assets/update-zh.webp" width="1700" height="1300" loading="lazy" alt="设置的关于页，更新通道和检查更新按钮位于右侧" data-i18n-alt="updateAlt">
+            <div id="update-detail" aria-hidden="true">
+              <img src="assets/update-zh.webp" width="1700" height="1300" loading="lazy" alt="">
+            </div>
+          </figure>
+        </article>
       </div>
     </section>
 
     <section class="section section--light developers" id="developers">
       <div class="wrap">
         <img class="dev-mark reveal" src="assets/logo.svg" width="52" height="52" alt="">
-        <h2 class="reveal" data-i18n="devTitle">开发者也会<br>喜欢 NextKDE。</h2>
-        <p class="section-lead reveal" data-i18n="devCopy">Shell 用 Quickshell 与 QML 写成，系统集成走一个带版本契约的本地 socket，应用各自独立进程。文档、组件示例与共享布局都已公开。</p>
+        <h2 class="reveal" data-i18n="devTitle">开发者文档。</h2>
+        <p class="section-lead reveal" data-i18n="devCopy">从一个 QML 时钟开始，给桌面和 Dock 做组件。也可以把自己的 Flatpak 应用发布到 NextKDE 应用目录。</p>
         <div class="dev-links reveal">
-          <a class="link arrow" href="https://github.com/NextKde/nextkdeAppDemo" target="_blank" rel="noopener" data-i18n="devDemo">组件示例</a>
-          <a class="link arrow" href="https://github.com/NextKde/NextKde/blob/main/docs/README.md" target="_blank" rel="noopener" data-i18n="devDocs">文档</a>
-          <a class="link arrow" href="https://github.com/NextKde/NextKde" target="_blank" rel="noopener" data-i18n="devSource">源码</a>
+          <a class="link arrow" href="https://github.com/NextKde/NextKde/blob/main/docs/README.zh-CN.md" data-en-href="https://github.com/NextKde/NextKde/blob/main/docs/README.md" data-i18n="devDocs">文档</a>
+          <a class="link arrow" href="https://github.com/NextKde/NextKde" data-i18n="devSource">源码</a>
+        </div>
+        <div class="dev-guides">
+          <div>
+            <h3 data-i18n="devArchitecture">项目架构</h3>
+            <a href="https://github.com/NextKde/NextKde/blob/main/docs/ProjectArchitecture.md" data-i18n="devProjectArchitecture">项目概览</a>
+            <a href="https://github.com/NextKde/NextKde/blob/main/docs/PlatformArchitecture.md" data-i18n="devPlatform">平台服务与 IPC</a>
+            <a href="https://github.com/NextKde/NextKde/blob/main/docs/DataServiceArchitecture.md" data-i18n="devData">数据服务</a>
+            <a href="https://github.com/NextKde/NextKde/blob/main/docs/AppearanceArchitecture.zh-CN.md" data-en-href="https://github.com/NextKde/NextKde/blob/main/docs/AppearanceArchitecture.md" data-i18n="devAppearanceArchitecture">外观与配色</a>
+            <a href="https://github.com/NextKde/NextKde/blob/main/docs/WindowAppearance.zh-CN.md" data-en-href="https://github.com/NextKde/NextKde/blob/main/docs/WindowAppearance.md" data-i18n="devWindow">窗口外观</a>
+            <a href="https://github.com/NextKde/NextKde/blob/main/docs/DockArchitecture.md" data-i18n="devDockArchitecture">Dock 架构</a>
+            <a href="https://github.com/NextKde/NextKde/blob/main/docs/DesktopIcons.zh-CN.md" data-en-href="https://github.com/NextKde/NextKde/blob/main/docs/DesktopIcons.md" data-i18n="devDesktopIcons">桌面图标</a>
+            <a href="https://github.com/NextKde/NextKde/blob/main/docs/DepthEngine.md" data-i18n="devDepthEngine">空间壁纸与深度引擎</a>
+          </div>
+          <div>
+            <h3 data-i18n="devWidgets">组件与主题</h3>
+            <a href="https://github.com/NextKde/NextKde/blob/main/docs/plugins/GettingStarted.zh-CN.md" data-en-href="https://github.com/NextKde/NextKde/blob/main/docs/plugins/GettingStarted.md" data-i18n="devGettingStarted">从时钟示例开始</a>
+            <a href="https://github.com/NextKde/NextKde/tree/main/examples/widgets" data-i18n="devWidgetExamples">时钟与音乐组件源码</a>
+            <a href="https://github.com/NextKde/NextKde/blob/main/docs/plugins/WidgetSDK.zh-CN.md" data-i18n="devWidgetSDK">桌面组件 SDK</a>
+            <a href="https://github.com/NextKde/NextKde/blob/main/docs/plugins/DockWidgetSDK.zh-CN.md" data-i18n="devDockWidgetSDK">Dock 组件 SDK</a>
+            <a href="https://github.com/NextKde/appCatalog/blob/main/widgets/README.zh-CN.md" data-en-href="https://github.com/NextKde/appCatalog/blob/main/widgets/README.md" data-i18n="devWidgetSubmit">组件投稿指南</a>
+            <a href="https://github.com/NextKde/nextkdeAppDemo" data-i18n="devnextkdeAppDemo">QML 界面示例</a>
+            <a href="https://github.com/NextKde/NextKde/blob/main/docs/ThemePackFormat.zh-CN.md" data-en-href="https://github.com/NextKde/NextKde/blob/main/docs/ThemePackFormat.md" data-i18n="devThemePack">壁纸主题包格式</a>
+          </div>
+          <div>
+            <h3 data-i18n="devPublish">应用与发布</h3>
+            <a href="https://github.com/NextKde/appCatalog/blob/main/README.zh-CN.md#开发者如何上架" data-en-href="https://github.com/NextKde/appCatalog/blob/main/README.md#submit-an-application" data-i18n="devREADME">Flatpak 应用投稿</a>
+            <a href="https://github.com/NextKde/appCatalog/blob/main/RELEASE-CONTRACT.zh-CN.md" data-en-href="https://github.com/NextKde/appCatalog/blob/main/RELEASE-CONTRACT.md" data-i18n="devRELEASECONTRACT">发行清单规范</a>
+            <a href="https://github.com/NextKde/appCatalog/blob/main/docs/QtRuntime.zh-CN.md" data-en-href="https://github.com/NextKde/appCatalog/blob/main/docs/QtRuntime.md" data-i18n="devQtRuntime">Qt 运行库与打包</a>
+            <a href="https://github.com/NextKde/appCatalog/blob/main/docs/NativeBundles.zh-CN.md" data-en-href="https://github.com/NextKde/appCatalog/blob/main/docs/NativeBundles.md" data-i18n="devNative">原生应用包规范</a>
+            <a href="https://github.com/NextKde/NextKde/blob/main/docs/app-store/SignedCatalog.zh-CN.md" data-en-href="https://github.com/NextKde/NextKde/blob/main/docs/app-store/SignedCatalog.md" data-i18n="devSigned">签名目录与更新</a>
+            <a href="https://github.com/NextKde/NextKde/blob/main/docs/app-store/IndependentApps.zh-CN.md" data-en-href="https://github.com/NextKde/NextKde/blob/main/docs/app-store/IndependentApps.md" data-i18n="devIndependent">独立应用与数据管理</a>
+            <a href="https://github.com/NextKde/appCatalog" data-i18n="devappCatalog">应用与插件目录</a>
+          </div>
+          <div>
+            <h3 data-i18n="devContribute">参与贡献</h3>
+            <a href="https://github.com/NextKde/NextKde/blob/main/PROJECT_CONTEXT.zh-CN.md" data-en-href="https://github.com/NextKde/NextKde/blob/main/PROJECT_CONTEXT.md" data-i18n="devPROJECTCONTEXT">项目上下文</a>
+            <a href="https://github.com/NextKde/NextKde/blob/main/docs/Development.zh-CN.md" data-en-href="https://github.com/NextKde/NextKde/blob/main/docs/Development.md" data-i18n="devDevelopment">开发指南</a>
+            <a href="https://github.com/NextKde/NextKde/blob/main/docs/app-store/DeveloperTesting.zh-CN.md" data-en-href="https://github.com/NextKde/NextKde/blob/main/docs/app-store/DeveloperTesting.md" data-i18n="devLocal">本地开发模式</a>
+            <a href="https://github.com/NextKde/NextKde/blob/main/docs/PerformanceTroubleshooting.zh-CN.md" data-i18n="devPerformance">GPU 与重绘排查</a>
+            <a href="https://github.com/NextKde/NextKde/blob/main/CONTRIBUTING.zh-CN.md" data-en-href="https://github.com/NextKde/NextKde/blob/main/CONTRIBUTING.md" data-i18n="devCONTRIBUTING">贡献规范</a>
+            <a href="https://github.com/NextKde/NextKde/blob/main/docs/Releasing.zh-CN.md" data-en-href="https://github.com/NextKde/NextKde/blob/main/docs/Releasing.md" data-i18n="devReleasing">发布流程</a>
+            <a href="https://github.com/NextKde/NextKde/blob/main/docs/Releasing.zh-CN.md#备份与回退" data-en-href="https://github.com/NextKde/NextKde/blob/main/docs/Releasing.md#backups-and-rollback" data-i18n="devRollback">备份与回退</a>
+          </div>
         </div>
       </div>
     </section>
@@ -416,10 +415,10 @@ cd NextKde
         <h2 class="reveal" data-i18n="getTitle">从你的下一次<br>登录开始。</h2>
         <p class="section-lead reveal" data-i18n="getCopy">更新免费，源码开放，GPLv3。按发行版准备依赖，再跟随指南安装。</p>
         <div class="get-actions reveal">
-          <a class="button" href="https://github.com/NextKde/NextKde/blob/main/docs/GettingStarted.zh-CN.md" id="install-link" data-i18n="installNow">查看安装指南</a>
+          <a class="button" href="https://github.com/NextKde/NextKde/blob/main/docs/GettingStarted.zh-CN.md" data-en-href="https://github.com/NextKde/NextKde/blob/main/docs/GettingStarted.md" id="install-link" data-i18n="installNow">查看安装指南</a>
           <a class="link arrow" href="https://github.com/NextKde/NextKde" target="_blank" rel="noopener" data-i18n="getSource">在 GitHub 获取</a>
         </div>
-        <p class="get-note reveal">NextKDE 0.1.1 · KDE Plasma 6 / Wayland · GPLv3</p>
+        <p class="get-note reveal">NextKDE 0.2.0 · KDE Plasma 6 / Wayland · GPLv3</p>
       </div>
     </section>
   </main>
@@ -437,6 +436,7 @@ cd NextKde
           <a href="#design" data-i18n="navDesign">设计</a>
           <a href="#apps" data-i18n="navApps">应用</a>
           <a href="#more" data-i18n="navMore">更多</a>
+          <a href="#install" data-i18n="setupNav">安装与更新</a>
           <a href="#compat" data-i18n="navCompat">兼容性</a>
         </div>
         <div class="footer-col">
@@ -448,16 +448,21 @@ cd NextKde
         </div>
         <div class="footer-col">
           <h3 data-i18n="fApps">应用</h3>
-          <a href="https://github.com/NextKde/KMusic" target="_blank" rel="noopener">KMusic ↗</a>
-          <a href="https://github.com/NextKde/NextKde/tree/main/apps/calendar" target="_blank" rel="noopener" data-i18n="fCalendar">日历</a>
-          <a href="https://github.com/NextKde/NextKde/tree/main/apps/weather" target="_blank" rel="noopener" data-i18n="fWeather">天气</a>
-          <a href="https://github.com/NextKde/NextKde/tree/main/apps" target="_blank" rel="noopener" data-i18n="fAllApps">全部应用</a>
+          <a href="https://github.com/NextKde/NkMusic" target="_blank" rel="noopener">KMusic ↗</a>
+          <a href="https://github.com/NextKde/kos-apps/tree/main/apps/org.nextks.calendar" target="_blank" rel="noopener" data-i18n="fCalendar">日历</a>
+          <a href="https://github.com/NextKde/kos-apps/tree/main/apps/org.nextks.weather" target="_blank" rel="noopener" data-i18n="fWeather">天气</a>
+          <a href="https://github.com/NextKde/kos-apps/tree/main/apps/org.nextks.calculator" target="_blank" rel="noopener" data-i18n="suiteCalculator">计算器</a>
+          <a href="https://github.com/NextKde/NextKde/blob/main/docs/GettingStarted.zh-CN.md#可选独立应用" data-en-href="https://github.com/NextKde/NextKde/blob/main/docs/GettingStarted.md#optional-standalone-applications" data-i18n="fInstallApps">安装独立应用</a>
+          <a href="#apps" data-i18n="fAllApps">全部应用</a>
         </div>
         <div class="footer-col">
           <h3 data-i18n="fSupport">支持</h3>
-          <a href="https://github.com/NextKde/NextKde/blob/main/docs/GettingStarted.zh-CN.md" id="footer-guide" data-i18n="fGuide">安装指南</a>
-          <a href="https://github.com/NextKde/NextKde/blob/main/docs/GettingStarted.md" data-i18n="fGuideEn">English guide</a>
-          <a href="https://github.com/NextKde/nextkdeAppDemo" target="_blank" rel="noopener" data-i18n="fDemo">组件示例</a>
+          <a href="https://github.com/NextKde/NextKde/blob/main/docs/GettingStarted.zh-CN.md" data-en-href="https://github.com/NextKde/NextKde/blob/main/docs/GettingStarted.md" id="footer-guide" data-i18n="fGuide">安装指南</a>
+          <a href="https://github.com/NextKde/NextKde/blob/main/docs/GettingStarted.md" data-en-href="https://github.com/NextKde/NextKde/blob/main/docs/GettingStarted.zh-CN.md" data-i18n="fOtherGuide">English guide</a>
+          <a href="https://github.com/NextKde/NextKde/blob/main/docs/GettingStarted.zh-CN.md#日常使用" data-en-href="https://github.com/NextKde/NextKde/blob/main/docs/GettingStarted.md#daily-use" data-i18n="fMaintenance">更新与卸载</a>
+          <a href="https://github.com/NextKde/NextKde/blob/main/docs/GettingStarted.zh-CN.md#系统升级-kwin-后重建插件" data-en-href="https://github.com/NextKde/NextKde/blob/main/docs/GettingStarted.md#rebuilding-kwin-plugins-after-a-system-kwin-upgrade" data-i18n="fKwin">重建 KWin 插件</a>
+          <a href="https://github.com/NextKde/NextKde/blob/main/docs/TroubleshootingWallpaperOnly.zh-CN.md" data-i18n="fWallpaper">安装后只剩壁纸</a>
+          <a href="#developers" data-i18n="navDevelopers">开发者</a>
         </div>
       </div>
       <p class="footer-note" data-i18n="footerNote">NextKDE 是面向 KDE Plasma 的社区桌面项目，与 KDE e.V. 无隶属关系。Spatial wallpaper、Stage 与 Live Stage 缩略图为需要手动开启的功能。</p>
