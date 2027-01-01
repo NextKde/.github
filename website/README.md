@@ -43,6 +43,12 @@ The page language follows the operating system, using the same policy as the des
 
 A small `<head>` script resolves the language before first paint. English starts with `data-lang-pending`, which hides the Chinese source text until `site.js` has swapped it in; `<noscript>` lifts that gate so the page is still readable without JavaScript.
 
+## Page views
+
+The footer shows approximate page loads since the counter went live. Only the production homepage requests a count from [Count API](https://countapi.mileshilliard.com/). A reload counts again. Language changes, section links, local previews and the hosted browser checks do not increment the counter.
+
+The browser sends a single request with a fixed public key, without cookies, referrer, page query or visitor ID. The service can see the visitor’s IP address and standard request headers. It allows public writes, so the number can be changed by others. A blocked request, timeout or invalid response leaves the counter hidden.
+
 ## Real captures
 
 Product screenshots retain their intrinsic dimensions in the markup. The terminal is a scripted walkthrough. It never executes commands or reports installation status on the visitor’s computer.

@@ -110,6 +110,7 @@ const en = {
   fMaintenance: 'Update and uninstall', fKwin: 'Rebuild KWin plugins',
   fWallpaper: 'Wallpaper only after install (Chinese)',
   footerNote: 'NextKDE is a community desktop project for KDE Plasma, not affiliated with KDE e.V. Spatial wallpaper, Stage and Live Stage thumbnails are features you enable by hand.',
+  pageViews: 'Page views',
   footerLegal: 'GPLv3 · Upstream attribution retained'
 };
 
@@ -671,6 +672,35 @@ document.getElementById('language').addEventListener('click', () => {
 
 // Apply the resolved start-up language (system default, or a stored choice)
 applyLanguage(language);
+
+// One request per production page load, independent of language and section changes.
+async function showPageViews() {
+  if (location.origin !== 'https://nextkde.github.io' ||
+      !['/.github/', '/.github/index.html'].includes(location.pathname)) return;
+
+  const counter = document.getElementById('page-views');
+  if (!counter) return;
+  try {
+    const response = await fetch('https://countapi.mileshilliard.com/api/v1/hit/nextkde-github-io-website-pv', {
+      credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store',
+      redirect: 'error', signal: AbortSignal.timeout(5000)
+    });
+    if (!response.ok) return;
+    const { value } = await response.json();
+    const count = typeof value === 'string' && /^\d+$/.test(value) ? Number(value) : value;
+    if (!Number.isSafeInteger(count) || count < 1) return;
+    counter.querySelector('.count').textContent = count.toLocaleString('en-US');
+    counter.hidden = false;
+  } catch {
+    // Keep the optional counter hidden when the service is unavailable.
+  }
+}
+
+if (document.prerendering) {
+  document.addEventListener('prerenderingchange', showPageViews, { once: true });
+} else {
+  showPageViews();
+}
 
 /* ------------------------------------------------------------------ */
 /* Staggered reveal                                                    */
